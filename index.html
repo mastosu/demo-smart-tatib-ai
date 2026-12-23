@@ -1,0 +1,64 @@
+<!-- ============================================================
+     Halaman DEMO Interaktif - SMART-TATIB AI
+     Tempel isi ini ke HALAMAN BLOGGER baru (mode HTML / "Tampilan HTML"),
+     misalnya dengan alamat: https://www.tosupedia.com/p/demo-smart-tatib.html
+     (atau blok "Custom HTML" di WordPress).
+
+     - Menanam web app GAS dengan ?demo=1 di dalam iframe FULL-SCREEN,
+       sehingga demo menutupi seluruh layar (kolom postingan + komentar),
+       bukan hanya kolom postingan yang sempit.
+     - Judul & kerangka bawaan halaman disembunyikan agar tampil bersih.
+
+     PENTING: pastikan nilai EXEC di bawah = URL /exec deployment aktif Anda.
+     (URL /exec tidak berubah saat Anda deploy "Versi baru".)
+     ============================================================ -->
+<style>
+  /* Sembunyikan judul, sidebar, komentar & kerangka bawaan halaman Blogger.
+     Jika tema Anda memakai kelas berbeda, sesuaikan daftar selektor ini. */
+  .post-title, .entry-title, h1.title, h3.post-title, .post-header,
+  #page-title, .post-meta, .post-footer, .post-author, .post-labels,
+  .post-share-buttons, .post-bottom, .comments, #comments, .related-posts,
+  .sidebar, #sidebar, .sidebar-container, #sidebar-wrapper,
+  .blog-pager, #blog-pager, footer, .footer { display: none !important; }
+  .post, .post-body, .entry-content, .blog-post, .blog-post-content,
+  .main, #main, .content, #content {
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    max-width: 100% !important; width: 100% !important; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #0c1c36 !important; }
+
+  /* Iframe FULL-SCREEN: menutupi seluruh viewport (post + komentar) */
+  #stDemo, #stDemo * { box-sizing: border-box; }
+  #stDemo { position: fixed; inset: 0; z-index: 999999; background: #0c1c36;
+    font-family: 'Plus Jakarta Sans', system-ui, Segoe UI, Arial, sans-serif; }
+  #stDemo iframe { position: absolute; inset: 0; width: 100%; height: 100%;
+    border: 0; display: block; background: #0c1c36; }
+  #stDemo .load { position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; flex-direction: column; gap: 14px; color: #c7d5ec;
+    font-size: 14px; background: #0c1c36; text-align: center; padding: 20px; }
+  #stDemo .load b { color: #e8a020; font-size: 16px; letter-spacing: .3px; }
+  #stDemo .spin { width: 38px; height: 38px; border: 4px solid rgba(255,255,255,.2);
+    border-top-color: #e8a020; border-radius: 50%; animation: stspin 1s linear infinite; }
+  @keyframes stspin { to { transform: rotate(360deg); } }
+</style>
+
+<div id="stDemo">
+  <div class="load" id="stLoad">
+    <div class="spin"></div>
+    <div><b>SMART-TATIB AI &mdash; MODE DEMO</b><br>
+    <span style="opacity:.75">Memuat aplikasi&hellip; pilih peran saat tampil.</span></div>
+  </div>
+  <iframe id="stFrame" title="Demo SMART-TATIB AI" loading="eager"
+          allow="clipboard-write"></iframe>
+</div>
+
+<script>
+(function () {
+  // === GANTI bila URL /exec deployment Anda berbeda ===
+  var EXEC = 'https://script.google.com/macros/s/AKfycbymdY-BBc45BGNIyH0zVeUgM6rsXPrs0k4xPyxpPBsb0YhDbfAqAaW9mkgzmEY4WtHY/exec';
+
+  var frame = document.getElementById('stFrame');
+  var load = document.getElementById('stLoad');
+  frame.onload = function () { if (load) load.style.display = 'none'; };
+  frame.src = EXEC + '?demo=1';
+})();
+</script>
